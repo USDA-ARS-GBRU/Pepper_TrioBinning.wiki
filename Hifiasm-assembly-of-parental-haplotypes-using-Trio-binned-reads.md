@@ -41,13 +41,29 @@ ${hifiasm} -o ${out}/HDA330_triobin-hifiasm_half-unknown-reads.asm -t 32 ${in}/h
 
 
 ## Output file types
+Hifiasm outputs 5 different assemblies for each run. We are interested in the primary contig assembly here. However, here are details about each version for reference: 
 1. Assembly graph of primary contigs
    * "_This graph includes a complete assembly with long stretches of phased blocks_" 
    * designated with `p_ctg`, for example `HDA149_triobin-hifiasm.asm.bp.p_ctg.gfa` 
-      * the above assembly file is 3.0Gb in size
+      * the above assembly file is 3.0 Gb in size
 2. Haplotype-resolved processed unitig graph without small bubbles. 
    * "_Small bubbles might be caused by somatic mutations or noise in data, which are not the real haplotype information. Hifiasm automatically pops such small bubbles based on coverage._"
    * designated with `p_utg`, for example `HDA149_triobin-hifiasm.asm.bp.p_utg.gfa`
-     * the above assembly file is `3.6Gb` in size
+      * the above assembly file is `3.6 Gb` in size
+3. Haplotype-resolved raw unitig graph
+   * "_This graph keeps all haplotype information_" :
+   * designated with `r_utg`, for example `HDA149_triobin-hifiasm.asm.bp.r_utg.gfa`
+      * `3.7 Gb` in size
+4. Partially phased contig graph of haplotype1
+   * "_fully phased paternal/haplotype1 contig graph keeping the phased parental/haplotype1 assembly_"
+   * designated with `hap1.p_ctg`, for example `HDA149_triobin-hifiasm.asm.bp.hap1.p_ctg.gfa`
+   * `2.5 Gb` in size
+5. Partially phased contig graph of haplotype2
+   * "_fully phased parental/haplotype2 contig graph keeping the phased parental/haplotype2 assembly_"
+   * designated with `hap2.p_ctg`, for example `HDA149_triobin-hifiasm.asm.bp.hap2.p_ctg.gfa`
+   * `2.4 Gb` in size
 
+**Important note:** Hifiasm gives the haplotype 1 and 2 assemblies as default. We do not expect that either of these are very meaningful in this case given that trio-binned the reads and ran separate assemblies for each haplotype/parent.
+
+## Next we will calculate the assembly statistics
  
