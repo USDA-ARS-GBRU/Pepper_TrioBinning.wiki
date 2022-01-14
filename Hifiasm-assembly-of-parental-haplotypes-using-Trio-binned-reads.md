@@ -1,16 +1,16 @@
- ## Make an assembly for parental haplotypes using [Hifiasm](https://github.com/chhylp123/hifiasm)
+# Make an assembly for trio-binned parental haplotypes using [Hifiasm](https://github.com/chhylp123/hifiasm)
 
-### Options
+## Options
 1. Use 32 threads with `-t 32` in hifiasm command and `#SBATCH --ntasks-per-node=32` in the bash header
 
-### Input files
+## Input files
 There are two input fasta files for this alignment
 1. `haplotype-HDA330.fasta.gz`
    * PacBio reads that Trio-binning identified as belonging to parent HDA330 (they're called 'binned' reads)
 2. `first-half_haplotype-unknown.fasta.gz`
    * There were some reads that Trio-binning couldn't assign to either parent and were output as 'haplotype-unknown'. These are reads that are the same for both parents, i.e. genome regions that are the same for each parent. Since both haplotypes (parental genomes) are 1x in the F1 and these shared regions are at 2x, we may need to use only half of the 'haplotype-unknown' file. See here for splitting the fasta in half. 
 
-### Bash script
+## Bash script
 ```
 #!/bin/bash
 #SBATCH --job-name=Dec2021_hifiasm-HDA330-half-unknown
@@ -33,9 +33,21 @@ ${hifiasm} -o ${out}/HDA330_triobin-hifiasm_half-unknown-reads.asm -t 32 ${in}/h
 ```
 
 
-## Output and Results
-### Run times (days-hours:minutes:seconds)
+# Output and Results
+## Run times (days-hours:minutes:seconds)
    * 1-21:53:34 with `haplotype-HDA330.fasta.gz` and `first-half_haplotype-unknown.fasta.gz` (exact script shown above)
    * 2-11:13:52 with `haplotype-HDA330.fasta.gz` and `haplotype-unknown.fasta.gz` (all of the unknown/shared reads for both parental haplotypes)
    * 1-06:46:44 with `haplotype-HDA330.fasta.gz` (using only the HDA330 parental haplotype reads)
+
+
+## Output file types
+1. Assembly graph of primary contigs
+   * "_This graph includes a complete assembly with long stretches of phased blocks_" 
+   * designated with `p_ctg`, for example `HDA149_triobin-hifiasm.asm.bp.p_ctg.gfa` 
+      * the above assembly file is 3.0Gb in size
+2. Haplotype-resolved processed unitig graph without small bubbles. 
+   * "_Small bubbles might be caused by somatic mutations or noise in data, which are not the real haplotype information. Hifiasm automatically pops such small bubbles based on coverage._"
+   * designated with `p_utg`, for example `HDA149_triobin-hifiasm.asm.bp.p_utg.gfa`
+     * the above assembly file is `3.6Gb` in size
+
  
