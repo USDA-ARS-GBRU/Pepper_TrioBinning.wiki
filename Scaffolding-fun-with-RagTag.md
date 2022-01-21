@@ -11,11 +11,19 @@ conda deactivate
 ```
 
 # 2) Ragtag script
+   * 
+   * The reference and query fasta files can be bgzipped or uncompressed
+   * /lustre/project/pepper_me_capture/Cannum_ReferenceFiles/CONFIDENTIAL_Capsicum_annuum_UCD10X_v1.0.fasta.gz 
+
+Get the sequence headers...
+`grep ">" CONFIDENTIAL_Capsicum_annuum_UCD10X_v1.0.fasta > CONFIDENTIAL_Capsicum_annuum_UCD10X_v1.0_headers.txt`
+and find that there are 8k contigs in addition to the 12 chromosomes..
+   let's exclude everything that isn't in the chromosomes by manually deleting the chromosome headers from the txt file
 
 ```
 #!/bin/bash
-#SBATCH --job-name="RagTag_HDA149"
-#SBATCH -p priority-mem768 --qos=gbru
+#SBATCH --job-name="RagTag_HDA149-bin"
+#SBATCH --partition=mem    # large-memory node(s)
 #SBATCH -N 1
 #SBATCH -n 40
 #SBATCH --mail-user=eedelore@ncsu.edu   # email address
@@ -29,8 +37,8 @@ date
 module load miniconda
 conda activate ragtag
 
-ref_dir='/lustre/project/pepper_me_capture/Cannum_ReferenceFiles'
-ref='CONFIDENTIAL_Capsicum_annuum_UCD10X_v1.0.fasta.gz'
+ref_dir='/90daydata/pepper_me_capture/F1_Pepper_Sequencing/data/RefGenome'
+ref='CONFIDENTIAL_Capsicum_annuum_UCD10X_v1.0'
 
 q_dir='/90daydata/pepper_me_capture/F1_Pepper_Sequencing/TrioCanu_assembly/Dec2021/hifiasm/HDA149_bin-reads-only'
 query='HDA149_triobin-hifiasm.asm.bp.p_ctg' #.fa
@@ -38,7 +46,7 @@ query='HDA149_triobin-hifiasm.asm.bp.p_ctg' #.fa
 output='/90daydata/pepper_me_capture/F1_Pepper_Sequencing/TrioCanu_assembly/Dec2021/hifiasm/HDA149_bin-reads-only/RagTag'
 
 # scaffold a query assembly
-ragtag.py scaffold -o ${q_dir}/RagTag/${query}_.fa ref.fasta ${query}.fa
+ragtag.py scaffold -t 40 -o ${q_dir}/RagTag/${query}_${ref}.fa ${ref_dir}/{ref}.fasta ${query}.fa
 
 
 date
