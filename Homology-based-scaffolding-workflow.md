@@ -3,6 +3,7 @@ Step 0
 Step 1   
 Step 2   
 
+![](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/blob/main/Figure%201B%20-%20Scaffolding%20Workflow%20smaller.jpg)
 
 # Input data
 **Bionano Assemblies**    
