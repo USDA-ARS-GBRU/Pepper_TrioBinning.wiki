@@ -2,7 +2,6 @@
 Step 0   
 Step 1   
 Step 2   
-![](https://drive.google.com/file/d/1HEqaauxjwxWMh5J782CM21RsF7yvUwMy/view?usp=share_link)
 
 
 # Input data
