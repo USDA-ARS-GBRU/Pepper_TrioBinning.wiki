@@ -1,4 +1,9 @@
-Welcome to the Pepper TrioBinning wiki!
+# Welcome to the Pepper TrioBinning wiki
+
+Here's the workflow from start to finish of how we assembled the _Capsicum annuum_ HDA149 and HDA330 genomes. This method uses trio-binning. A trio is made of long read sequencing on an individual and short read sequencing on its two parents. In our experiment, double haploid cultivar HDA149 is the maternal parent, double haploid cultivar HDA330 is the paternal parent, and the heterozygous individual is a single F1 plant of the HDA149 x HDA330. The end result was two fully phased genome assemblies corresponding to HDA149 and HDA330.  
+
+The first step is processing of the raw sequencing data. We had PacBio HiFi reads of the F1 and Illumina paired-end short reads for HDA149 and HDA330. Our PacBio HiFi reads were cleaned for adapter with HiFiadapterFilt. Our Illumina short reads [quality checked and trimmed](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Parental-short-read-sequence-data-processing) with fastp.  
+
 
 # Trio-binning genome assembly
 
