@@ -4,10 +4,16 @@ Here's the workflow from start to finish of how we assembled the _Capsicum annuu
 
 The first step is processing of the raw sequencing data. We had PacBio HiFi reads of the F1 and Illumina paired-end short reads for HDA149 and HDA330. Our PacBio HiFi reads were cleaned for adapter with HiFiadapterFilt. Our Illumina short reads [quality checked and trimmed](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Parental-short-read-sequence-data-processing) with fastp.  
 
+# Data
+Parental short read [quality check and trimming](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Parental-short-read-sequence-data-processing) 
 
-# Trio-binning genome assembly
+F1 PacBio HiFi reads [filtered for adapters](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/)
 
-### [Assembly binned reads with Hifiasm](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Hifiasm-assembly-of-parental-haplotypes-using-Trio-binned-reads)
+# Genome Assembly
+Trio-binning genome assembly was performed with TrioCanu and Hifiasm. 
+![Triobinning](https://drive.google.com/file/d/13pvcoblvYPk9GPpxzBUhW13B7D6TkeSe/view?usp=drive_link)
+
+[Assembly binned reads with Hifiasm](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Hifiasm-assembly-of-parental-haplotypes-using-Trio-binned-reads)
 
 
 
