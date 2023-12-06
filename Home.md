@@ -11,7 +11,8 @@ F1 PacBio HiFi reads [filtered for adapters](https://github.com/USDA-ARS-GBRU/Pe
 
 # Genome Assembly
 Trio-binning genome assembly was performed with TrioCanu and Hifiasm. 
-![Triobinning](https://drive.google.com/file/d/13pvcoblvYPk9GPpxzBUhW13B7D6TkeSe/view?usp=drive_link)
+![image](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/assets/40173705/7a55fd38-ea6c-4ac9-bb65-7ea75b7ca92b)
+
 
 [Assembly binned reads with Hifiasm](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Hifiasm-assembly-of-parental-haplotypes-using-Trio-binned-reads)
 
