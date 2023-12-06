@@ -1,17 +1,20 @@
 # Welcome to the Pepper Trio-binning wiki
 
-Here's the workflow from start to finish of how we assembled the _Capsicum annuum_ HDA149 and HDA330 genomes. This method uses trio-binning. A trio is made of long read sequencing on an individual and short read sequencing on its two parents. In our experiment, double haploid cultivar HDA149 is the maternal parent, double haploid cultivar HDA330 is the paternal parent, and the heterozygous individual is a single F1 plant of the HDA149 x HDA330. The end result was two fully phased genome assemblies corresponding to HDA149 and HDA330.  
+Here's the workflow from start to finish of how we assembled the _Capsicum annuum_ HDA149 and HDA330 genomes in our [2023 study](https://www.frontiersin.org/articles/10.3389/fpls.2023.1184112/full). This method uses trio-binning to fully resolve the haplotypes of each cultivar. A trio is made of long read sequencing on an individual and short read sequencing on its two parents. In our experiment, double haploid cultivar HDA149 is the maternal parent, double haploid cultivar HDA330 is the paternal parent, and the heterozygous individual is a single F1 plant of the HDA149 x HDA330. The end result was two fully phased genome assemblies corresponding to HDA149 and HDA330.  
+
+![image](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/assets/40173705/238fb1a5-7378-432b-b97b-2d0443c2cdfe)
+
 
 The first step is processing of the raw sequencing data. We had PacBio HiFi reads of the F1 and Illumina paired-end short reads for HDA149 and HDA330. Our PacBio HiFi reads were cleaned for adapter with HiFiadapterFilt. Our Illumina short reads [quality checked and trimmed](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Parental-short-read-sequence-data-processing) with fastp.  
 
 # Data
-Parental short read [quality check and trimming](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Parental-short-read-sequence-data-processing) 
+The first step is processing of the raw sequencing data. We had PacBio HiFi reads of the F1 and Illumina paired-end short reads for HDA149 and HDA330. Our PacBio HiFi reads were cleaned for adapter with HiFiadapterFilt. Our Illumina short reads [quality checked and trimmed](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Parental-short-read-sequence-data-processing) with fastp. 
 
-F1 PacBio HiFi reads [filtered for adapters](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/)
+We also need to filter adapters from the HiFi reads. Some runs of HiFi sequencing has no adapter contamination, but it's best practice to check and filter. This data does have some contamination. [Filtering code here](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/)
 
 # Genome Assembly
 Trio-binning genome assembly was performed with TrioCanu and Hifiasm. 
-![image](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/assets/40173705/7a55fd38-ea6c-4ac9-bb65-7ea75b7ca92b)
+
 
 
 [Assembly binned reads with Hifiasm](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Hifiasm-assembly-of-parental-haplotypes-using-Trio-binned-reads)
