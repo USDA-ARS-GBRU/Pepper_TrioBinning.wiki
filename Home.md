@@ -25,7 +25,7 @@ Trio-binning genome assembly was performed with TrioCanu and Hifiasm.
 
 
 # Scaffolding
-Contig level assemblies were scaffolded using (this workflow)[https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Homology-based-scaffolding-workflow].
+Contig level assemblies were scaffolded using [this workflow](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Homology-based-scaffolding-workflow).
 ![image](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/assets/40173705/71605648-d99a-44d7-ae15-5aa5f3132b7e)
 
 
@@ -33,6 +33,4 @@ Contig level assemblies were scaffolded using (this workflow)[https://github.com
 ***
 
 # Assembly quality metrics
-### [Calculate Assembly Statistics](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Calculate-Assembly-Statistics-(and-convert-.gfa-to-.fasta))
-
-### [LTR Assembly Index]()
+Quality of the final assemblies was measured with [Assembly statistics](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Calculate-Assembly-Statistics-(and-convert-.gfa-to-.fasta), [LTR Assembly Index](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Calculate-LAI) and Busco. 
