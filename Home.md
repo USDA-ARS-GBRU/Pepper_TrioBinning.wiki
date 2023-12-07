@@ -10,7 +10,7 @@ The first step is processing of the raw sequencing data. We had PacBio HiFi read
 # Data
 The first step is processing of the raw sequencing data. We had PacBio HiFi reads of the F1 and Illumina paired-end short reads for HDA149 and HDA330. Our PacBio HiFi reads were cleaned for adapter with HiFiadapterFilt. Our Illumina short reads [quality checked and trimmed](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Parental-short-read-sequence-data-processing) with fastp. 
 
-We also need to filter adapters from the HiFi reads. Some runs of HiFi sequencing has no adapter contamination, but it's best practice to check and filter. This data does have some contamination. [Filtering code here](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/)
+We also need to filter adapters from the HiFi reads. Some runs of HiFi sequencing has no adapter contamination, but it's best practice to check and filter. This data does have some contamination. [Filtering code here](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Clean-HiFi-reads/)
 
 # Genome Assembly
 Trio-binning genome assembly was performed with TrioCanu and Hifiasm. 
