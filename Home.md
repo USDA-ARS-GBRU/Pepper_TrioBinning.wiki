@@ -25,6 +25,8 @@ Trio-binning genome assembly was performed with TrioCanu and Hifiasm.
 
 
 # Scaffolding
+Contig level assemblies were scaffolded using (this workflow)[https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/wiki/Homology-based-scaffolding-workflow].
+![image](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/assets/40173705/71605648-d99a-44d7-ae15-5aa5f3132b7e)
 
 
 
