@@ -1,77 +1,73 @@
-# Table of contents
-Step 0   
-Step 1   
-Step 2   
-
 ![](https://github.com/USDA-ARS-GBRU/Pepper_TrioBinning/blob/main/Figure%201B%20-%20Scaffolding%20Workflow%20smaller.jpg)
 
-# Input data
-**Bionano Assemblies**    
-TrioHifi_HDA149_Bionano_NGScontigs_HYBRID_SCAFFOLD_**SCAFFOLDED**.fasta       
-TrioHifi_HDA149_Bionano_NGScontigs_HYBRID_SCAFFOLD_**NOT_SCAFFOLDED**.fasta        
-TrioHifi_HDA330_Bionano_NGScontigs_HYBRID_SCAFFOLD_**SCAFFOLDED**.fasta        
-TrioHifi_HDA330_Bionano_NGScontigs_HYBRID_SCAFFOLD_**NOT_SCAFFOLDED**.fasta      
-
-**Contig Level Assemblies**   
-TrioHifi_HDA149.fasta    
-TrioHifi_HDA330.fasta   
-TrioCanu_HDA149.fasta   
-TrioCanu_HDA330.fasta   
-
-# Step 1
-Bionano merger creates two outputs, one of the hybrid scaffolds and the other of the sequences that bionano couldn't place. We need to remerge these two fasta files since there were some big contigs in that not-scaffolded.fasta. Then we will scaffold our contigs to the Bionano Assembly.  
-
-Input data
 
 
-**Moosh the scaffolded and unscaffolded sequences into one fasta**
-```
-cat TrioHifi-HDA149_Bionano_NGScontigs_HYBRID_SCAFFOLD_SCAFFOLDED.fasta TrioHifi-HDA149_Bionano_NGScontigs_HYBRID_SCAFFOLD_NOT_SCAFFOLDED.fasta > STEP_1/HDA149_temp.fasta
-```
-**Add sample prefix to beginning of each sequence header**   
-with bbtools bbrename.sh
-```
-bbrename.sh -Xmx5g in=STEP_1/HDA149_temp.fasta out=STEP_1/HDA149_TC-HF-BN-all.fasta prefix=HDA149 addprefix=t
-```
 
-**index it**
+# Order chromosomes and scaffolds. Then give them pretty names. 
 ```
-samtools faidx STEP_1/HDA149_TC-HF-BN-all.fasta
-```
+#!/bin/bash
+#SBATCH --job-name="reorder-rename_YakHifi_HDA149"
+#SBATCH --output="%x_%j.o" # job standard output file (%j replaced by job id)
+#SBATCH --error="%x_%j.e" # job standard error file (%j replaced by job id)
 
-**get the stats**   
-with bbtools stats.sh
-```
-stats.sh -Xmx5g t=4 in=STEP_1/HDA149_TC-HF-BN-all.fasta > STEP_1/HDA149_TC-HF-BN-all_STATS.txt
-```
+module load samtools
+samp='YakHifi_HDA149_B5'
+in='../STEP_5/YakHifi_HDA149_B5/ragtag.scaffold.fasta'
 
-**Exclude sequences less than 10 kb from Bionano fasta (these aren't going to help scaffold)**
-```
-reformat.sh in=../2022_ultimate-scaffold/STEP_1/HDA149_TC-HF-BN-all.fasta out=STEP_1/HDA149_TC-HF-BN-filtered.fasta minlength=10000
-```
+################################################################
+# Reorder
+################################################################
 
-**get the new stats**
-```
-stats.sh -Xmx5g t=4 in=STEP_1/HDA149_TC-HF-BN-filtered.fasta > STEP_1/STATS_HDA149_TC-HF-BN-filtered.txt
-```
+# Get the .fai file
+samtools faidx ${in}
 
-**Scaffold contigs to Bionano assembly**   
-TrioCanu_HDA149    
-TrioHifi_HDA149   
-TrioCanu_HDA330   
-TrioHifi_HDA330   
+# Sort largest to smallest
+cat ${in}.fai | sort -t$'\t' -k2,2nr > ${samp}_temp-1.txt
 
-```
-ragtag.py scaffold -t 20 -u -w -o STEP_2/TrioCanu_HD149 STEP_1/HDA149_TC-HF-BN-filtered.fasta  
-```
-Format   
-`software tool -threads -o (output_directory) (reference_assembly) (query_assembly)`     
-* Set threads to 20 with `-t 20` 
-* Set output directory with `-o STEP_2/TrioCanu_HD149`
-* Provide input reference genome (Bionano assembly) `STEP_1/HDA149_TC-HF-BN-filtered.fasta`
-* Provide input query assembly to be scaffolded with  
+#######################################
+# STOP
+# Manually edit to put chromosomes in order from 1-12
+######################################
 
 
-# Step 2
+# Then run to grab just column 1, which will be used to reorder the fasta file.
+awk '{print $1}' ${samp}_temp-1.txt > ${samp}_temp-2.txt
+
+# Now reorder chromosomes
+samtools faidx ${in} $(cat ${samp}_temp-2.txt) > ${samp}_reordered.fasta
+
+# To check chromosome lengths (to make sure order is correct)
+samtools faidx ${samp}_reordered.fasta
+
+###################################################################
+# Rename
+##################################################################
+
+# Grab scaffolds names, which are at the end of temp-2 file
+awk '{if (NR>12) print}' ${samp}_temp-2.txt | cat -n > ${samp}_temp-3.txt
+# Rename them as scaffold1, scaffold2, based on length (remember that they are ordered by length so we can use row number)
+awk '{print "scaffold"$1}' ${samp}_temp-3.txt > ${samp}_temp-scaff.txt
+
+# Grab chromosome names, which are the first 12 lines of the temp-2 file
+head -n 12 ${samp}_temp-2.txt | cat -n > ${samp}_temp-4.txt
+
+# Rename them as chr1, chr2, based on length (remember that we already ordered them manually so we can use row number)
+awk '{print "chr"$1}' ${samp}_temp-4.txt > ${samp}_temp-chr.txt
+
+#concat chromosomes and scaffold names back together
+cat ${samp}_temp-chr.txt ${samp}_temp-scaff.txt > ${samp}_renames.txt
+
+# This awk commands replaces the chromosome names in the assembly with the names in new_chr_names.txt
+awk 'NR == FNR { o[n++] = $0; next } /^>/ && i < n { $0 = ">" o[i++] } 1' ${samp}_renames.txt ${samp}_reordered.fasta > ${samp}_FINAL.fasta
+samtools faidx ${samp}_FINAL.fasta
+
+################
+# Clean up
+###############
+
+rm ${samp}_temp-1.txt ${samp}_temp-2.txt ${samp}_temp-3.txt ${samp}_temp-4.txt ${samp}_temp-scaff.txt ${samp}_temp-chr.txt
+
+```
+
 
 
